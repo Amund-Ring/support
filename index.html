@@ -187,6 +187,19 @@
         const form = document.getElementById('supportForm');
         const success = document.getElementById('successMessage');
 
+        // Pre-select an app via URL parameter, e.g. ?app=florence
+        // Accepted values: florence, meditations, letters, acim
+        const appParam = new URLSearchParams(window.location.search).get('app');
+        const appMap = {
+            florence:    'Florence Scovel Shinn',
+            meditations: 'Meditations by Marcus Aurelius',
+            letters:     'Letters from a Stoic',
+            acim:        'ACIM Workbook'
+        };
+        if (appParam && appMap[appParam.toLowerCase()]) {
+            document.getElementById('app').value = appMap[appParam.toLowerCase()];
+        }
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const button = form.querySelector('button');
