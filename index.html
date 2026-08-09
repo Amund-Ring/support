@@ -158,6 +158,7 @@
             <label for="app">Which app</label>
             <select id="app" name="app" required>
                 <option value="" disabled selected>Choose an app…</option>
+                <option value="In Touch">In Touch</option>
                 <option value="Florence Scovel Shinn">Florence Scovel Shinn</option>
                 <option value="Meditations by Marcus Aurelius">Meditations by Marcus Aurelius</option>
                 <option value="Letters from a Stoic">Letters from a Stoic</option>
@@ -188,9 +189,10 @@
         const success = document.getElementById('successMessage');
 
         // Pre-select an app via URL parameter, e.g. ?app=florence
-        // Accepted values: florence, meditations, letters, acim
+        // Accepted values: intouch, florence, meditations, letters, acim
         const appParam = new URLSearchParams(window.location.search).get('app');
         const appMap = {
+            intouch:     'In Touch',
             florence:    'Florence Scovel Shinn',
             meditations: 'Meditations by Marcus Aurelius',
             letters:     'Letters from a Stoic',
