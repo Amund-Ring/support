@@ -3,44 +3,58 @@
 A simple static contact form for support requests across my iOS apps.
 
 - Single HTML file, no build step.
-- Hosted on Vercel.
+- Hosted on **Vercel** and **GitHub Pages** — both serve this same file, so both URLs work.
 - Form submissions delivered via Formspree.
 
-## Setup
+## URLs
 
-### 1. Create a Formspree form
+| Host | URL |
+|---|---|
+| GitHub Pages | `https://amund-ring.github.io/support/` |
+| Vercel | `https://support-page-hazel.vercel.app` |
 
-1. Sign up at [formspree.io](https://formspree.io) with `ring.amund@gmail.com`.
-2. Create a new form. Name it "App Support".
-3. Copy the form endpoint URL (looks like `https://formspree.io/f/xxxxxxxx`).
-4. In `index.html`, replace `YOUR_FORM_ID` in the form's `action` attribute with that URL.
-5. Free tier: 50 submissions/month, more than enough for indie support volume.
+New apps use the GitHub Pages URL. The four older apps still point at Vercel in
+App Store Connect; move each one over the next time it ships an update, rather
+than editing the metadata of live listings for no reason.
 
-### 2. Push to GitHub
+Deep-link to a preselected app with `?app=`, e.g.
+`https://amund-ring.github.io/support/?app=intouch`.
 
-```
-git add .
-git commit -m "Initial support page"
-git push
-```
-
-### 3. Deploy on Vercel
-
-1. Sign in to [vercel.com](https://vercel.com) with the same GitHub account.
-2. Click "Add New… → Project".
-3. Pick the `Support-Page` repository.
-4. Framework preset: **Other** (it's a static site, no build needed).
-5. Click Deploy.
-
-Vercel gives you a URL like `support-page.vercel.app`. Use this URL as the **Support URL** in App Store Connect for all four apps.
-
-### 4. Optional: custom domain
-
-If you want a nicer URL like `support.amundring.com`, point a subdomain at Vercel via the project settings.
+Accepted values: `intouch`, `florence`, `meditations`, `letters`, `acim`.
 
 ## Apps covered
 
+- In Touch
 - Florence Scovel Shinn
 - Meditations by Marcus Aurelius
 - Letters from a Stoic
 - ACIM Workbook
+
+Adding one means two edits in `index.html`: an `<option>` in the select, and a
+matching entry in the `appMap` used for the `?app=` parameter.
+
+## Setup notes
+
+### Formspree
+
+The form posts to a Formspree endpoint (`action` on the `<form>`). Free tier is
+50 submissions/month, which is plenty. The endpoint ID is visible in the page
+source by design — it's a public form target, not a secret.
+
+### GitHub Pages
+
+Settings → Pages → Deploy from a branch, `main`, `/ (root)`. **The repo must be
+public**; Pages doesn't serve private repos on a free account.
+
+### Vercel
+
+Deploys from this repo on push, framework preset **Other** (static, no build).
+
+Note: Vercel rejects commits whose author email isn't associated with the
+account — if a deploy fails for no visible reason, check the commit's email
+before looking anywhere else.
+
+### Optional: custom domain
+
+Both hosts support custom domains. `support.amundring.com` pointed at either
+would beat both of the URLs above.
