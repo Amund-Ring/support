@@ -22,6 +22,14 @@ Deep-link to a preselected app with `?app=`, e.g.
 
 Accepted values: `intouch`, `florence`, `meditations`, `letters`, `acim`.
 
+## Privacy policies
+
+One plain HTML page per app, next to `index.html`, styled like the support form:
+
+| App | Page |
+|---|---|
+| Florence Scovel Shinn | `privacy-florence.html` |
+
 ## Apps covered
 
 - In Touch
