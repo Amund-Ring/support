@@ -28,6 +28,7 @@ One plain HTML page per app, next to `index.html`, styled like the support form:
 
 | App | Page |
 |---|---|
+| In Touch | `privacy-intouch.html` |
 | Florence Scovel Shinn | `privacy-florence.html` |
 
 ## Apps covered
