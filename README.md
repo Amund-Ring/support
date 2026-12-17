@@ -20,7 +20,7 @@ than editing the metadata of live listings for no reason.
 Deep-link to a preselected app with `?app=`, e.g.
 `https://amund-ring.github.io/support/?app=intouch`.
 
-Accepted values: `intouch`, `florence`, `meditations`, `letters`, `acim`.
+Accepted values: `calibre`, `intouch`, `florence`, `meditations`, `letters`, `acim`.
 
 ## Privacy policies
 
@@ -28,11 +28,13 @@ One plain HTML page per app, next to `index.html`, styled like the support form:
 
 | App | Page |
 |---|---|
+| Calibre – Chess Clock | `privacy-calibre.html` |
 | In Touch | `privacy-intouch.html` |
 | Florence Scovel Shinn | `privacy-florence.html` |
 
 ## Apps covered
 
+- [Calibre – Chess Clock](https://amund-ring.github.io/support/?app=calibre)
 - In Touch
 - Florence Scovel Shinn
 - Meditations by Marcus Aurelius
